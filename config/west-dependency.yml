@@ -61,9 +61,6 @@ manifest:
     - name: zmk-feature-module-physical-layout
     - name: zmk-feature-fast-keymap
     - name: zmk-feature-device-info
-    - name: zmk-feature-kscan-diagnostics
-    - name: zmk-feature-watchdog
-    - name: zmk-module-battery-history
     - name: zmk-matrix-tester
       remote: tangbonze
       revision: main
