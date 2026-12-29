@@ -1,7 +1,7 @@
 if SHIELD_HPD_RIGHT
 
 config ZMK_KEYBOARD_NAME
-	default "HPD"
+	default "HPD by Keebnerd"
 
 config ZMK_SPLIT_ROLE_CENTRAL
 	default y

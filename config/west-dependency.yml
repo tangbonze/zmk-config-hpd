@@ -97,5 +97,13 @@ manifest:
     - name: zmk-matrix-tester
       remote: tangbonze
       revision: main
+    # KeebNERD Hub USB Raw HID identity & DFU control (Usage Page 0xFF69)
+    - name: zmk-control-hid
+      remote: tangbonze
+      revision: main
+    # Default BLE-preferred endpoint priority (USB remains available as fallback / OUT_TOG)
+    - name: zmk-ble-priority
+      remote: tangbonze
+      revision: main
   self:
     path: config
