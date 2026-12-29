@@ -7,6 +7,7 @@
 #include <zephyr/dt-bindings/input/input-event-codes.h>
 #include <behaviors.dtsi>
 #include <behaviors/runtime_macro.dtsi>
+#include <behaviors/runtime_tapdance.dtsi>
 #include <dt-bindings/zmk/runtime_input_processor.h>
 #include <behaviors/runtime-input-processor.dtsi>
 #include <dt-bindings/zmk/bt.h>
@@ -122,7 +123,7 @@
 &trans  &trans           &trans        &trans        &trans        &trans       &trans          &trans         &trans            &trans                &trans                 &trans
 &trans  &bt BT_CLR       &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &trans       &kp MINUS       &kp EQUAL      &kp LEFT_BRACKET  &kp RIGHT_BRACKET     &trans                 &trans
 &trans  &trans           &trans        &trans        &trans        &trans       &kp UNDERSCORE  &kp PLUS       &trans            &trans                &trans                 &trans
-&trans  &trans           &trans        &trans        &trans        &trans       &trans          &trans         &trans            &trans                &trans                 &mo 3
+&mo 3   &trans           &trans        &trans        &trans        &trans       &trans          &trans         &trans            &trans                &trans                 &mo 3
                                                                    &trans
             >;
             sensor-bindings = <&rsr_none>;
@@ -135,7 +136,7 @@
 &trans  &kp F1  &kp F2   &kp F3   &kp F4   &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp F5  &kp F6   &kp F7   &kp F8   &trans  &trans  &trans  &trans  &trans  &trans  &trans
 &trans  &kp F9  &kp F10  &kp F11  &kp F12  &trans  &trans  &trans  &trans  &trans  &trans  &trans
-&trans  &trans  &trans   &trans   &trans   &trans  &trans  &trans  &trans  &trans  &trans  &trans
+&trans  &trans  &bootloader  &trans  &trans  &trans  &trans  &trans  &bootloader  &trans  &trans  &trans
                                            &trans
             >;
             sensor-bindings = <&rsr_none>;
@@ -187,14 +188,6 @@
     temp-layer = <4>;
     temp-layer-activation-delay-ms = <0>;
     temp-layer-deactivation-delay-ms = <700>;
-};
-
-&scroll_runtime_input_processor {
-    active-layers = <BIT(5)>;
-    x-codes = <INPUT_REL_X>;
-    y-codes = <INPUT_REL_Y>;
-    xy-to-scroll-enabled;
-    axis-snap-threshold = <100>;
 };
 
 &trackball {

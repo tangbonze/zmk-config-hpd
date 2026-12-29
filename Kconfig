@@ -1,0 +1,15 @@
+config KEEBNERD_TRACKBALL_MODE
+    bool "KeebNERD runtime-configurable Scroll/Snip trackball mode processor"
+    depends on ZMK_CUSTOM_SETTINGS && ZMK_INPUT_LISTENER && ZMK_SPLIT_ROLE_CENTRAL
+    depends on DT_HAS_KEEBNERD_INPUT_PROCESSOR_TB_MODE_ENABLED
+    default y
+    help
+      Dynamically selects Pointer, Scroll, or Snip mode from runtime-configured
+      stable ZMK layer IDs (highest active layer index wins) with independent
+      remainder-preserving Scroll and Snip scaling persisted via custom settings.
+
+config KEEBNERD_TRACKBALL_MODE_MAX_DEVICES
+    int "Maximum distinct trackball input devices tracked for remainders"
+    depends on KEEBNERD_TRACKBALL_MODE
+    default 4
+    range 1 8
